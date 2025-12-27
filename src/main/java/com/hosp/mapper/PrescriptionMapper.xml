@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--配置Mapper接口的全限定的名称-->
+<mapper namespace="com.hosp.mapper.PrescriptionMapper">
+
+    <select id="getPrescriptionList" resultMap="prescriptioninfo">
+        select * from prescriptions pr
+        LEFT JOIN patients p on pr.patient_id = p.patient_id
+        LEFT JOIN doctors d on pr.doctor_id = d.doctor_id
+        LEFT JOIN departments dep on d.department_id = dep.department_id
+        <where>
+            <if test="did != null and did != ''">
+                and  pr.doctor_id = #{did}
+            </if>
+            <if test="pid != null and pid != ''">
+                and pr.patient_id = #{pid}
+            </if>
+            <if test="ptid != null and ptid != '-1'">
+                and d.department_id = #{ptid}
+            </if>
+            <if test="date != null and date != ''">
+                and pr.treatment_date = #{date}
+            </if>
+        </where>
+
+    </select>
+
+    <resultMap id="prescriptioninfo" type="com.hosp.pojo.Prescription" autoMapping="true">
+        <id property="prescriptionId" column="prescription_id"></id>
+        <association property="doctors" javaType="com.hosp.pojo.Doctors" autoMapping="true">
+            <result property="departmentId" column="department_id"/>
+            <!-- 映射部门对象 -->
+            <association property="department" javaType="com.hosp.pojo.Departments">
+                <id property="departmentId" column="department_id"/>
+                <result property="departmentName" column="department_name"/>
+            </association>
+        </association>
+        <association property="patients" javaType="com.hosp.pojo.Patients" autoMapping="true"></association>
+    </resultMap>
+
+
+</mapper>

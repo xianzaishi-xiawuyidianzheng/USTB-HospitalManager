@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--配置Mapper接口的全限定的名称-->
+<mapper namespace="com.hosp.mapper.ScheduleMapper">
+    <select id="getSchByDidDocDate" resultType="com.hosp.pojo.DoctorSchedule">
+        select * from doctor_schedule
+        <where>
+            <if test="did != null and did != '' ">
+                department_id=#{did}
+            </if>
+            <if test="docid != '-1' and docid != 'null' ">
+                and doctor_id=#{docid}
+            </if>
+            <if test="time != null and time != 'null' ">
+                and shift_time=#{time}
+            </if>
+        </where>
+        and date=#{date}
+    </select>
+    <resultMap id="getDoctorName" type="com.hosp.pojo.DoctorSchedule" autoMapping="true">
+        <association property="doctors" javaType="com.hosp.pojo.Doctors" autoMapping="true"></association>
+    </resultMap>
+    <select id="getScheduleList" resultMap="getDoctorName">
+        select * from doctor_schedule  d inner join doctors s on d.doctor_id=s.doctor_id where d.department_id=#{id}
+    </select>
+</mapper>

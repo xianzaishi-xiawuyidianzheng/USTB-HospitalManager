@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医院后台管理系统 - 主页</title>
+
+    <!-- 引入中文字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- 引入 Font Awesome 图标库 -->
+    <link rel="stylesheet" href=" https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css ">
+
+    <style>
+        /* 基础样式 */
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            display: flex;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .welcome-section {
+            margin-bottom: 25px;
+            background: linear-gradient(to right, #e0f7fa, #ffffff);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .welcome-section h2 {
+            margin: 0;
+            font-size: 24px;
+            color: #00796b;
+        }
+
+        .welcome-section p {
+            margin-top: 8px;
+            color: #555;
+        }
+
+        .quick-access {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .quick-link {
+            flex: 1 1 calc(25% - 10px);
+            text-align: center;
+            padding: 18px 20px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .quick-link:hover {
+            background-color: #45a049;
+        }
+
+        .quick-link i {
+            font-size: 2em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .data-overview {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .card {
+            flex: 1 1 calc(25% - 20px);
+            text-align: center;
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #2196F3;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin: 10px 0 5px;
+            color: #333;
+        }
+
+        .card p {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .recent-activity, .todo-list {
+            margin-top: 25px;
+        }
+
+        .recent-activity h3,
+        .todo-list h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .recent-activity ul,
+        .todo-list ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .recent-activity li,
+        .todo-list li {
+            padding: 8px 12px;
+            background-color: #fff;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .recent-activity li i,
+        .todo-list li i {
+            color: #666;
+        }
+
+        .charts {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .chart-card {
+            flex: 1 1 calc(50% - 20px);
+            background-color: #fff;
+            border: 1px dashed #ccc;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            color: #888;
+        }
+
+        .chart-card h3 {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .quick-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            text-align: center;
+            padding: 12px 20px;
+            background-color: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 0 5px;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-btn:hover {
+            background-color: #1976D2;
+        }
+
+        @media (max-width: 768px) {
+            .quick-link, .card, .chart-card, .action-btn {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="main-content">
+        <!-- 欢迎信息 -->
+        <div class="welcome-section">
+            <h2>欢迎回来，管理员！</h2>
+            <p>今天是 2023年10月1日，星期日。</p>
+        </div>
+
+        <!-- 快捷入口 -->
+        <div class="quick-access">
+            <a href="/HospitalManager/depart/getDepartList" class="quick-link">
+                <i class="fas fa-clinic-medical"></i>
+                科室管理
+            </a>
+            <a href="/HospitalManager/doctor/getDoctorList" class="quick-link">
+                <i class="fas fa-user-md"></i>
+                医生管理
+            </a>
+            <a href="/HospitalManager/depart/getScheduleList" class="quick-link">
+                <i class="fas fa-calendar-alt"></i>
+                排班管理
+            </a>
+            <a href="/HospitalManager/depart/getHospitalizationList" class="quick-link">
+                <i class="fas fa-calendar-alt"></i>
+                住院管理
+            </a>
+            <a href="/HospitalManager/depart/getTitleList" class="quick-link">
+                <i class="fas fa-bullhorn"></i>
+                职称管理
+            </a>
+            <a href="/HospitalManager/depart/getAnnouncementList" class="quick-link">
+                <i class="fas fa-bullhorn"></i>
+                公告管理
+            </a>
+        </div>
+
+        <!-- 数据概览 -->
+        <div class="data-overview">
+            <div class="card">
+                <i class="fas fa-procedures"></i>
+                <h3>就诊人数</h3>
+                <p><strong>120</strong> 人</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-user-md"></i>
+                <h3>医生数量</h3>
+                <p><strong>30</strong> 名</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-file-medical-alt"></i>
+                <h3>预约挂号</h3>
+                <p><strong>50</strong> 个</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-building"></i>
+                <h3>科室总数</h3>
+                <p><strong>20</strong> 个</p>
+            </div>
+        </div>
+
+        <!-- 最近活动 -->
+        <div class="recent-activity">
+            <h3>最近活动</h3>
+            <ul>
+                <li><i class="fas fa-clock"></i> 1小时前：新增一名医生 - 张三</li>
+                <li><i class="fas fa-calendar-alt"></i> 2小时前：更新排班表 - 儿科</li>
+                <li><i class="fas fa-bell"></i> 3小时前：发布新公告 - 关于门诊时间调整</li>
+            </ul>
+        </div>
+
+        <!-- 待办事项 -->
+        <div class="todo-list">
+            <h3>待办事项</h3>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> 审核新提交的医生资质</li>
+                <li><i class="fas fa-check-circle"></i> 更新科室排班计划</li>
+                <li><i class="fas fa-check-circle"></i> 发布本周医疗新闻</li>
+            </ul>
+        </div>
+
+        <!-- 图表区域 -->
+        <div class="charts">
+            <div class="chart-card">
+                <h3>本月就诊人数趋势</h3>
+                <div style="height: 200px; background-color: #f9f9f9; border: 1px dashed #ccc; display: flex; align-items: center; justify-content: center;">
+                    图表暂未加载（可集成 Chart.js）
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>各科室就诊人数占比</h3>
+                <div style="height: 200px; background-color: #f9f9f9; border: 1px dashed #ccc; display: flex; align-items: center; justify-content: center;">
+                    图表暂未加载（可集成 Chart.js）
+                </div>
+            </div>
+        </div>
+
+        <!-- 快速操作按钮 -->
+        <div class="quick-actions">
+            <button class="action-btn">
+                <i class="fas fa-plus-circle"></i>
+                新增科室
+            </button>
+            <button class="action-btn">
+                <i class="fas fa-edit"></i>
+                编辑医生信息
+            </button>
+            <button class="action-btn">
+                <i class="fas fa-calendar-check"></i>
+                查看排班表
+            </button>
+            <button class="action-btn">
+                <i class="fas fa-bullhorn"></i>
+                发布新公告
+            </button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

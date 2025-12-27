@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--配置Mapper接口的全限定的名称-->
+<mapper namespace="com.hosp.mapper.DoctorMapper">
+
+    <select id="getDoctorList" resultMap="doctorinfo">
+        select * from doctors d LEFT JOIN departments dt on d.department_id = dt.department_id
+        LEFT JOIN professional_titles pt on d.professional_title_id = pt.id
+        <where>
+            <if test="dname != null and dname != '' ">
+                name like concat ("%",#{dname},"%")
+            </if>
+            <if test="jobnum != null and jobnum != '' ">
+                and job_number = #{jobnum}
+            </if>
+            <if test="did != null and did != '-1' ">
+                and d.department_id = #{did}
+            </if>
+            <if test="pid != null and pid != '-1' ">
+                and d.professional_title_id = #{pid}
+            </if>
+            and state = 0
+        </where>
+
+    </select>
+    <select id="getDoctorSchedule" resultMap="scheduleInfo">
+        select * from doctor_schedule ds LEFT JOIN doctors do on ds.doctor_id = do.doctor_id
+        <where>
+            shift_time = #{time} and ds.department_id = #{did}
+            <if test="date != null and date != ''">
+                and date = #{date}
+            </if>
+        </where>
+    </select>
+
+    <resultMap id="doctorinfo" type="com.hosp.pojo.Doctors" autoMapping="true">
+        <id property="doctorId" column="doctor_id"></id>
+        <association property="department" javaType="com.hosp.pojo.Departments" autoMapping="true"></association>
+        <association property="professionalTitle" javaType="com.hosp.pojo.ProfessionalTitles"
+                     autoMapping="true"></association>
+    </resultMap>
+
+    <resultMap id="scheduleInfo" type="com.hosp.pojo.DoctorSchedule" autoMapping="true">
+        <id property="scheduleId" column="schedule_id"></id>
+        <association property="doctor" javaType="com.hosp.pojo.Doctors"
+                     autoMapping="true"></association>
+    </resultMap>
+
+    <select id="getDoctorListByDid" resultMap="doctorinfo">
+        select * from doctors d LEFT JOIN departments dt on d.department_id = dt.department_id
+                                LEFT JOIN professional_titles pt on d.professional_title_id = pt.id
+        where d.department_id = #{did} and d.state = 0
+    </select>
+
+</mapper>

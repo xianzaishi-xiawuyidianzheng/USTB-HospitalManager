@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--配置Mapper接口的全限定的名称-->
+<mapper namespace="com.hosp.mapper.PatientMapper">
+
+    <select id="getHospitalizationListById" resultMap="getHospitalizationInfo">
+        select * from hospitalization h LEFT JOIN patients p on h.patient_id = p.patient_id
+        where h.patient_id = #{pid}
+    </select>
+
+    <resultMap id="getHospitalizationInfo" type="com.hosp.pojo.Hospitalization" autoMapping="true">
+        <id property="appointmentId" column="appointment_id"></id>
+        <association property="patients" javaType="com.hosp.pojo.Patients" autoMapping="true"></association>
+    </resultMap>
+
+    <select id="getAppointmentListById" resultMap="getAppointmentInfo">
+        select
+            a.*,
+            p.password as patient_password,  -- 为patients表的password指定别名
+            p.pname as patient_name,          -- 为patients表的name指定别名
+#             p.avator as patient_avator,      -- 为patients表的avatar指定别名
+            p.phone as patient_phone,        -- 为patients表的phone指定别名
+            p.email as patient_email,        -- 为patients表的email指定别名
+            d.password as doctor_password,  -- 为doctors表的password指定别名
+            d.name as doctor_name,           -- 为doctors表的name指定别名
+            d.avatar as doctor_avator,       -- 为doctors表的avatar指定别名
+            d.phone as doctor_phone,         -- 为doctors表的phone指定别名
+            d.email as doctor_email          -- 为doctors表的email指定别名
+        from appointments a
+                 LEFT JOIN patients p on a.patient_id = p.patient_id
+                 LEFT JOIN doctors d on a.doctor_id = d.doctor_id
+        where a.patient_id = #{pid}
+    </select>
+
+    <resultMap id="getAppointmentInfo" type="com.hosp.pojo.Appointments" autoMapping="true">
+        <id property="appointmentId" column="appointment_id"/>
+        <!-- 其他appointments表的字段映射 -->
+
+        <!-- 映射patients表的属性 -->
+        <association property="patient" javaType="com.hosp.pojo.Patients" autoMapping="true">
+            <id property="patientId" column="patient_id"/>
+            <result property="password" column="patient_password"/>
+            <result property="pname" column="patient_name"/>
+            <result property="avator" column="patient_avator"/>
+            <result property="phone" column="patient_phone"/>
+            <result property="email" column="patient_email"/>
+        </association>
+
+        <!-- 映射doctors表的属性 -->
+        <association property="doctor" javaType="com.hosp.pojo.Doctors" autoMapping="true">
+            <id property="doctorId" column="doctor_id"/>
+            <result property="password" column="doctor_password"/>
+            <result property="name" column="doctor_name"/>
+            <result property="avatar" column="doctor_avatar"/>
+            <result property="phone" column="doctor_phone"/>
+            <result property="email" column="doctor_email"/>
+        </association>
+    </resultMap>
+
+    <select id="getPrescriptions" resultMap="getPrescriptionsInfo">
+        select * from prescriptions ps LEFT JOIN patients pt on ps.patient_id = pt.patient_id
+        where ps.patient_id = #{pid}
+        order by ps.prescription_id desc
+    </select>
+
+    <resultMap id="getPrescriptionsInfo" type="com.hosp.pojo.Prescription" autoMapping="true">
+        <id property="prescriptionId" column="prescription_id"></id>
+        <association property="patient" javaType="com.hosp.pojo.Patients" autoMapping="true"></association>
+<!--        <association property="doctor" javaType="com.hosp.pojo.Doctors" autoMapping="true"></association>-->
+    </resultMap>
+</mapper>

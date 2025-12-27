@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--配置Mapper接口的全限定的名称-->
+<mapper namespace="com.hosp.mapper.HospitalizationMapper">
+
+    <select id="getHospitalizationList" resultMap="hospitalizationinfo">
+        select * from hospitalization h LEFT JOIN patients p on h.patient_id = p.patient_id
+        <where>
+            <if test="pname != null and pname != '' ">
+                p.pname like concat ("%",#{pname},"%")
+            </if>
+            <if test="paymentStatus != null and paymentStatus !='-1' ">
+                and h.payment_status = #{paymentStatus}
+            </if>
+            <if test="pid != null and pid != '' ">
+                and h.patient_id = #{pid}
+            </if>
+        </where>
+
+    </select>
+
+    <resultMap id="hospitalizationinfo" type="com.hosp.pojo.Hospitalization" autoMapping="true">
+        <id property="hospitalizationId" column="hospitalization_id"></id>
+        <association property="patients" javaType="com.hosp.pojo.Patients" autoMapping="true"></association>
+    </resultMap>
+
+</mapper>

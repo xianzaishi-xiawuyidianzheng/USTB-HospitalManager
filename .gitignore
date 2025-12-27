@@ -1,0 +1,57 @@
+# ==================== Java 编译产物 ====================
+# 忽略 Maven/Gradle 编译后的目录（核心！避免提交 .class 文件）
+target/
+build/
+out/
+
+# 忽略单个 .class 文件（兜底）
+*.class
+
+# ==================== 依赖/缓存文件 ====================
+# Maven 本地仓库缓存
+.m2/
+
+# Gradle 缓存
+.gradle/
+gradle-wrapper.jar
+
+# ==================== 配置文件（含敏感信息） ====================
+# 忽略 Spring Boot 配置文件（含 AccessKey、密码等）
+src/main/resources/application.properties
+src/main/resources/application.yml
+src/main/resources/application-dev.yml
+
+# 只保留配置模板，忽略实际配置（推荐做法）
+# src/main/resources/application-template.properties
+# !src/main/resources/application.properties  # 取消忽略（如果需要提交空模板）
+
+# ==================== IDE 配置文件 ====================
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# VS Code
+.vscode/
+
+# ==================== 系统/临时文件 ====================
+# Windows 临时文件
+*.tmp
+*.bak
+*.swp
+Thumbs.db
+Desktop.ini
+
+# Linux/Mac 隐藏文件
+.DS_Store
+*.swptarget/
+target/
+*.class

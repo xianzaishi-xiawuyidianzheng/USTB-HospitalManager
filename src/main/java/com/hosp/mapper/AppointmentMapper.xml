@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--配置Mapper接口的全限定的名称-->
+<mapper namespace="com.hosp.mapper.AppointmentMapper">
+
+    <select id="getPatientListByDate" resultMap="appointmentInfo">
+    select * from appointments ap LEFT JOIN patients pt on ap.patient_id = pt.patient_id
+    where doctor_id = #{did} and appointment_date = #{date} and status = "booked"
+    </select>
+
+    <select id="getPatientListHistory" resultMap="appointmentInfo">
+    select * from appointments ap LEFT JOIN patients pt on ap.patient_id = pt.patient_id
+    <where>
+        doctor_id = #{did} and  status = "completed"
+        <if test="date != null and date!=''">
+            and appointment_date = #{date}
+        </if>
+        <if test="time != null and time!=''">
+            and appointment_time = #{time}
+        </if>
+        <if test="patientName != null and patientName!=''">
+            and pt.name = #{patientName}
+        </if>
+
+    </where>
+    </select>
+
+    <resultMap id="appointmentInfo" type="com.hosp.pojo.Appointments" autoMapping="true">
+        <id property="appointmentId" column="appointment_id"></id>
+        <association property="patient" javaType="com.hosp.pojo.Patients" autoMapping="true"></association>
+    </resultMap>
+
+</mapper>

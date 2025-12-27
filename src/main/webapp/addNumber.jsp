@@ -1,0 +1,106 @@
+<%--
+  Created by IntelliJ IDEA.
+  User: 26424
+  Date: 2024/7/9
+  Time: 11:14
+  To change this template use File | Settings | File Templates.
+--%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="renderer" content="webkit">
+    <title></title>
+    <link rel="stylesheet" href="css/pintuer.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="js/jquery.js"></script>
+    <script src="js/pintuer.js"></script>
+    <script>
+        $(document).ready(function () {
+            function getTimeOfDay() {
+                var date = new Date();
+                var hours = date.getHours();
+                if (hours >= 0 && hours < 12) {
+                    $('[name="time"]').val('上午');
+                } else {
+                    $('[name="time"]').val('下午');
+                }
+            }
+            function setCurrentDate() {
+                var date = new Date();
+                var year = date.getFullYear();
+                var month = date.getMonth() + 1;
+                var day = date.getDate();
+
+                month = month < 10? '0' + month : month;
+                day = day < 10? '0' + day : day;
+
+                var formattedDate = year + '-' + month + '-' + day;
+                $('[name="date"]').val(formattedDate);
+            }
+            getTimeOfDay();
+            setCurrentDate();
+        });
+        function successTip(){
+            alert("加号成功！")
+        }
+    </script>
+</head>
+<body>
+<div class="panel admin-panel">
+    <div class="panel-head" id="add" style="background-color: #E3F4FD"><strong><span class="icon-pencil-square-o"></span>临时加号</strong></div>
+    <div class="body-content" style="background-color: #F8FCFE">
+        <form method="post" class="form-x" action="${pageContext.request.contextPath}/doctor/addappointment">
+            <div class="form-group">
+                <div class="label">
+                    <label>预约日期：</label>
+                </div>
+                <div class="field">
+                    <input type="text" class="input w50" value="" name="date"  readonly/>
+                    <div class="tips"></div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="label">
+                    <label>预约时间：</label>
+                </div>
+                <div class="field">
+                    <input type="text" class="input w50" value="" name="time"  readonly/>
+                    <input type="hidden" value="${doctor.doctorId}" name="did">
+                    <div class="tips"></div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="label">
+                    <label>患者姓名：</label>
+                </div>
+                <div class="field">
+                    <input type="text" class="input w50" value="" name="name" data-validate="required:请输入患者姓名" />
+                    <div class="tips"></div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="label">
+                    <label>患者身份证号：</label>
+                </div>
+                <div class="field">
+                    <input type="text" class="input w50" value="" name="cardnumber" data-validate="required:请输入患者身份证号" />
+                    <div class="tips"></div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="label">
+                    <label></label>
+                </div>
+                <div class="field">
+                    <button class="button bg-main icon-check-square-o" type="submit" onclick="successTip()"> 提交</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body></html>
